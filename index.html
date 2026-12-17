@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NovaSkill — Аналитика отдела продаж</title>
+
+    <meta name="description"
+        content="Интерактивная аналитическая модель для оценки эффективности отдела продаж NovaSkill.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- БОКОВАЯ НАВИГАЦИЯ -->
+
+    <aside class="sidebar">
+
+        <a href="#overview" class="logo">
+            <span class="logo-icon">N</span>
+            <span>novaskill</span>
+        </a>
+
+        <div class="sidebar-label">АНАЛИТИКА</div>
+
+        <nav class="navigation">
+
+            <a href="#overview" class="nav-link active">
+                <span></span> Обзор
+            </a>
+
+            <a href="#traffic" class="nav-link">
+                <span>01</span> Поток обращений
+            </a>
+
+            <a href="#forecast" class="nav-link">
+                <span>02</span> Прогнозирование
+            </a>
+
+            <a href="#schedule" class="nav-link">
+                <span>03</span> Нагрузка
+            </a>
+
+            <a href="#team" class="nav-link">
+                <span>04</span> Команда
+            </a>
+
+            <a href="#funnel" class="nav-link">
+                <span>05</span> Воронка продаж
+            </a>
+
+            <a href="#calculator" class="nav-link">
+                <span>06</span> Расчёт штата
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+            <span>Модель готова к анализу</span>
+        </div>
+
+    </aside>
+
+
+    <!-- ОСНОВНОЕ СОДЕРЖИМОЕ -->
+
+    <main class="main-content">
+
+        <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+
+        <header class="topbar">
+
+            <div>
+                <div class="breadcrumb">
+                    Аналитика / Отдел продаж
+                </div>
+
+                <div class="page-date">
+                    Модель принятия решения · 2026
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="period-label">
+                    ИЮНЬ — АВГУСТ 2026
+                </span>
+
+                <div class="avatar">NS</div>
+            </div>
+
+        </header>
+
+
+        <!-- 01. ОБЗОР -->
+
+        <section id="overview" class="hero-section">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    СТРАТЕГИЧЕСКАЯ АНАЛИТИКА
+                </div>
+
+                <h1>
+                    Свой отдел продаж
+                    <span>или аутсорсинг?</span>
+                </h1>
+
+                <p class="hero-description">
+                    Интерактивная модель для оценки нагрузки,
+                    эффективности обработки заявок и расчёта
+                    необходимой команды NovaSkill.
+                </p>
+
+                <a href="#traffic" class="primary-button">
+                    Изучить показатели <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="hero-side">
+
+                <div class="hero-side-label">
+                    РОСТ ВХОДЯЩЕГО ПОТОКА
+                </div>
+
+                <div class="hero-growth">+91,3%</div>
+
+                <div class="hero-side-caption">
+                    За период с июня по август
+                </div>
+
+                <div class="growth-line">
+                    <span></span>
+                </div>
+
+                <div class="hero-side-bottom">
+                    <span>ИЮНЬ</span>
+                    <span>АВГУСТ</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 02. ПОТОК ОБРАЩЕНИЙ -->
+
+        <section id="traffic" class="dashboard-section">
+
+            <div class="section-heading">
+                <div class="section-number">
+                    01 / ВХОДЯЩИЙ ПОТОК
+                </div>
+
+                <h2>Динамика обращений</h2>
+
+                <p>
+                    Как меняется количество новых контактов и заявок.
+                </p>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Входящие обращения</h3>
+                        <p>Среднее количество за один день</p>
+                    </div>
+
+                    <div class="period-switch" id="periodSwitch">
+
+                        <button data-period="june">Июнь</button>
+
+                        <button data-period="july">Июль</button>
+
+                        <button data-period="august" class="selected">
+                            Август
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="metric-grid">
+
+                    <div class="metric-card">
+                        <span>Тёплые контакты</span>
+                        <strong id="contactsValue">176</strong>
+                        <small>Новых контактов в день</small>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Горячие заявки</span>
+                        <strong id="leadsValue">18</strong>
+                        <small>Заявок в день</small>
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 03. ПРОГНОЗИРОВАНИЕ -->
+
+        <section id="forecast" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div class="section-number">
+                    02 / ПРОГНОЗИРОВАНИЕ
+                </div>
+
+                <h2>Что будет дальше?</h2>
+
+                <p>
+                    Моделирование будущего потока обращений
+                    на основе выбранного сценария роста.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Сценарии развития</h3>
+                        <p>
+                            Прогноз на сентябрь — ноябрь 2026 года
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="scenario-switch" id="scenarioSwitch">
+
+                    <button data-scenario="conservative">
+                        <span class="scenario-name">Осторожный</span>
+                        <strong>19%</strong>
+                        <small>Рост в месяц</small>
+                    </button>
+
+                    <button data-scenario="base" class="selected">
+                        <span class="scenario-name">Базовый</span>
+                        <strong>38%</strong>
+                        <small>Рост в месяц</small>
+                    </button>
+
+                    <button data-scenario="optimistic">
+                        <span class="scenario-name">Ускоренный</span>
+                        <strong>48%</strong>
+                        <small>Рост в месяц</small>
+                    </button>
+
+                </div>
+
+                <div class="metric-grid three-columns">
+
+                    <div class="metric-card">
+                        <span>Сентябрь</span>
+                        <strong id="forecastSeptember">243</strong>
+                        <small>Контактов в день</small>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Октябрь</span>
+                        <strong id="forecastOctober">336</strong>
+                        <small>Контактов в день</small>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Ноябрь</span>
+                        <strong id="forecastNovember">464</strong>
+                        <small>Контактов в день</small>
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="forecastChart"></canvas>
+                </div>
+
+                <div class="forecast-insight" id="forecastInsight">
+
+                    <strong>Базовый сценарий</strong>
+
+                    <p>
+                        При сохранении текущей динамики поток
+                        обращений продолжит расти. Необходимо
+                        заранее оценить потребность в расширении
+                        команды.
+                    </p>
+
+                </div>
+
+                <p class="note">
+                    Прогноз является сценарной моделью, а не
+                    статистически подтверждённым предсказанием.
+                    Предполагается сохранение выбранного темпа
+                    роста и текущей доли горячих заявок.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 04. НАГРУЗКА -->
+
+        <section id="schedule" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div class="section-number">
+                    03 / РАСПРЕДЕЛЕНИЕ НАГРУЗКИ
+                </div>
+
+                <h2>Когда приходит поток</h2>
+
+                <p>
+                    Особенности графика поступления обращений.
+                </p>
+
+            </div>
+
+            <div class="metric-grid three-columns">
+
+                <div class="metric-card">
+                    <span>Вечерний поток</span>
+                    <strong>64%</strong>
+                    <small>Контактов после 18:30</small>
+                </div>
+
+                <div class="metric-card">
+                    <span>Рабочий режим</span>
+                    <strong>7 дней</strong>
+                    <small>Отдел работает ежедневно</small>
+                </div>
+
+                <div class="metric-card">
+                    <span>Пиковая нагрузка</span>
+                    <strong>2 дня</strong>
+                    <small>В период запуска</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 05. КОМАНДА -->
+
+        <section id="team" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div class="section-number">
+                    04 / ТЕКУЩАЯ МОДЕЛЬ
+                </div>
+
+                <h2>Аутсорсинговая команда</h2>
+
+                <p>
+                    Показатели работы действующего отдела продаж.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="metric-grid">
+
+                    <div class="metric-card">
+                        <span>Менеджеров в штате</span>
+                        <strong>12</strong>
+                        <small>По данным подрядчика</small>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Менеджеров в смене</span>
+                        <strong>9,2</strong>
+                        <small>Среднее количество</small>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Попыток звонка</span>
+                        <strong>96</strong>
+                        <small>На одного менеджера в день</small>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Сообщений</span>
+                        <strong>118</strong>
+                        <small>На одного менеджера в день</small>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Телефонная нагрузка</span>
+                        <strong>128 мин</strong>
+                        <small>В день с гудками</small>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Зафиксированная активность</span>
+                        <strong>6,2 ч</strong>
+                        <small>На одного менеджера в день</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>Скорость обработки обращений</h3>
+
+                <div class="metric-grid three-columns">
+
+                    <div class="metric-card">
+                        <span>Медиана первого ответа</span>
+                        <strong>8 ч 40 мин</strong>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Ответ до 15 минут</span>
+                        <strong>6%</strong>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Ответ за 3 рабочих часа</span>
+                        <strong>34%</strong>
+                    </div>
+
+                </div>
+
+                <p class="note">
+                    На 65% входящих сообщений сначала отвечает
+                    только автоматизация.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 06. ВОРОНКА ПРОДАЖ -->
+
+        <section id="funnel" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div class="section-number">
+                    05 / КОНВЕРСИЯ
+                </div>
+
+                <h2>Воронка продаж</h2>
+
+                <p>
+                    Результаты обработки разных типов обращений.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Путь клиента</h3>
+                        <p>Данные на каждые 100 обращений</p>
+                    </div>
+
+                    <div class="period-switch" id="funnelSwitch">
+
+                        <button data-funnel="warm" class="selected">
+                            Тёплые
+                        </button>
+
+                        <button data-funnel="hot">
+                            Горячие
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="funnelContent" class="funnel-content"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 07. КАЛЬКУЛЯТОР ШТАТА -->
+
+        <section id="calculator" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div class="section-number">
+                    06 / МОДЕЛИРОВАНИЕ
+                </div>
+
+                <h2>Собственный отдел продаж</h2>
+
+                <p>
+                    Рассчитайте потребность в сотрудниках
+                    с учётом текущей и прогнозируемой нагрузки.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <div id="staffCalculator">
+                    <!-- Калькулятор добавим на следующем этапе -->
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 08. РЕКОМЕНДАЦИЯ -->
+
+        <section class="recommendation-section">
+
+            <div class="section-number">
+                07 / РЕШЕНИЕ
+            </div>
+
+            <h2>Что делать дальше?</h2>
+
+            <p>
+                Сопоставьте динамику входящего потока,
+                эффективность текущей обработки и потребность
+                в ресурсах для формирования собственного отдела.
+            </p>
+
+            <button id="recommendationButton" class="primary-button">
+                Получить рекомендацию <span>→</span>
+            </button>
+
+        </section>
+
+
+        <!-- ПОДВАЛ -->
+
+        <footer class="footer">
+
+            <span>NovaSkill · Sales Analytics</span>
+
+            <span>
+                Демонстрационная аналитическая модель · 2026
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+
+    <div id="recommendationModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button id="closeModal" class="modal-close">
+                ×
+            </button>
+
+            <div class="section-number">
+                УПРАВЛЕНЧЕСКОЕ РЕШЕНИЕ
+            </div>
+
+            <h2>Рекомендация по модели продаж</h2>
+
+            <div id="recommendationText"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ПОДКЛЮЧЕНИЕ JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
